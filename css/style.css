@@ -1,0 +1,91 @@
+*{
+    margin:0px;
+    padding:0px;
+    box-sizing: border-box;
+}
+.container{
+    display: grid;
+    grid-template-columns:1fr 1fr ;
+    grid-template-rows: 200px 1000px 1000px 100px;
+    grid-template-areas:
+    "header header"
+    "primeiro primeiro"
+    "segundo tres"
+    "footer footer" ;
+    background-color: rgb(37, 37, 80);
+   
+}
+
+.header{
+    grid-area: header;
+    text-align: center;
+    background-color: rgb(98, 104, 109);
+}
+.primeiro{
+    grid-area: primeiro;
+    text-align: center;
+    background-color: aliceblue;
+}
+.segundo{
+    grid-area: segundo;
+    background-color: rgb(248, 99, 0);
+
+}
+.tres{
+    grid-area: tres;
+    background-color: rgb(139, 255, 109);
+}
+.footer{
+    grid-area: footer;
+    text-align: center;
+    background-color: brown;
+}
+h1{
+    padding: 65px;
+    color: aliceblue;
+    text-shadow: 1px 1px 2px black,0 0 25px blue,0 0 5px red;
+}
+h2{
+    padding: 50px;
+    text-align: center;
+}
+p{
+    text-align: center;
+}
+.cont{
+    display: flex;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    height: 50vh;
+    align-items: center;
+    gap: 350px;
+    padding: 0 calc(50vw - 150px);
+    scrollbar-width:none;
+   
+}
+.cont div::-webkit-scrollbar{
+    display: none;
+}
+.item{
+    flex: 0 0 750px;
+    height: 750px;
+    background: 
+        linear-gradient(45deg,rgb(187, 71, 253),rgb(92, 20, 86) );
+    scroll-snap-align: center;
+    animation: pop-in linear both;
+    animation-timeline:view(x) ;
+}
+@keyframes pop-in{
+    0%{
+        transform:scale(.5) rotate(-10deg);
+        opacity: .3;
+    }
+    50%{
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    100%{
+        transform: scale(.5) rotate(10deg);
+        opacity:.3;
+    }
+}
